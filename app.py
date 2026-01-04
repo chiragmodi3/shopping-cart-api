@@ -2,12 +2,8 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-# In-memory cart
 cart = {}
 
-# -------------------------
-# Add item to cart
-# -------------------------
 @app.route('/cart/add', methods=['POST'])
 def add_to_cart():
     data = request.json
@@ -35,9 +31,6 @@ def add_to_cart():
     return jsonify({"message": "Item added successfully"}), 200
 
 
-# -------------------------
-# View cart
-# -------------------------
 @app.route('/cart', methods=['GET'])
 def view_cart():
     total_price = 0
@@ -61,9 +54,6 @@ def view_cart():
     }), 200
 
 
-# -------------------------
-# Delete item
-# -------------------------
 @app.route('/cart/<item_id>', methods=['DELETE'])
 def delete_item(item_id):
     if item_id not in cart:
@@ -73,8 +63,5 @@ def delete_item(item_id):
     return jsonify({"message": "Item deleted"}), 200
 
 
-# -------------------------
-# Run app
-# -------------------------
 if __name__ == "__main__":
     app.run(debug=True)
